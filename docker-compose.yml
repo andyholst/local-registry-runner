@@ -1,0 +1,12 @@
+services:
+  registry:
+    image: registry:2
+    container_name: registry
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"          # LAN: bind "0.0.0.0:5000:5000" or put behind Tailscale
+    volumes:
+      - /home/asimov/registry/data:/var/lib/registry
+      - /home/asimov/registry/config.yml:/etc/distribution/config.yml:ro
+    environment:
+      - REGISTRY_CONFIGURATION_PATH=/etc/distribution/config.yml
