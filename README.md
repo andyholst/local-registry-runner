@@ -52,14 +52,18 @@ crontab -l | { echo "0 4 * * 1 cd ~/repository/git/local-registry-runner && make
 
 ## Registering the runner
 
+Run this **on the machine that should host the runner** — not on the registry
+box (the registry stays where your builds happen).
+
 ```bash
 make register-runner REPO=andyholst/llgenie
 ```
 
-Installs `~/actions-runner`, registers with labels `self-hosted,linux,x64,docker,gpu`,
-and installs a systemd service. Register once per GitHub repo that should use
-it (a runner is per-repo/per-org on the free tier). Re-run the same command
-with a different `REPO` to move it later.
+Installs `~/actions-runner` and registers with labels
+`self-hosted,linux,x64,docker,gpu`. With passwordless sudo it also installs a
+systemd service; otherwise it prints the manual `runsvc.sh` startup line.
+Register once per GitHub repo that should use it (a runner is
+per-repo/per-org on the free tier). Re-run with a different `REPO` to move it.
 
 ## Workflow-side usage
 
